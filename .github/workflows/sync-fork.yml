@@ -11,6 +11,7 @@ jobs:
     steps:
       - name: Sync upstream repository
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.SYNC }}           # SYNC是由个人toekn生成的设置里的Action里的new secret的名字
         run: |
           gh repo sync "${{ github.repository }}"
+          
