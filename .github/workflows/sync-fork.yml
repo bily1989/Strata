@@ -1,17 +1,1 @@
-name: Auto Sync Fork
-on:
-  schedule:
-    - cron: '0 0 * * *'
-  workflow_dispatch:
-permissions:
-  contents: write
-jobs:
-  sync:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Sync upstream repository
-        env:
-          GH_TOKEN: ${{ secrets.SYNC }}           # SYNC是由个人toekn生成的设置里的Action里的new secret的名字
-        run: |
-          gh repo sync "${{ github.repository }}"
-          
+
